@@ -246,11 +246,11 @@ export function PublicLayout() {
         <div className="mx-auto w-full max-w-[1380px] px-4 py-10 sm:px-8 sm:py-12 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8 lg:gap-12">
             {/* Brand Column */}
-            <div className="min-w-0 md:col-span-5 space-y-2.5">
+            <div className="min-w-0 md:col-span-5">
               <BrandLogo
                 inverted
-                sizeClass="h-24 sm:h-28 lg:h-32"
-                className="-my-5 sm:-my-6 -ml-4 sm:-ml-6 max-w-full"
+                sizeClass="h-28 sm:h-32 lg:h-36"
+                className="-mt-5 -mb-7 sm:-mt-6 sm:-mb-9 lg:-mt-7 lg:-mb-10 -ml-4 sm:-ml-6 max-w-full"
               />
 
               <div className="space-y-1.5 max-w-md">
@@ -270,7 +270,7 @@ export function PublicLayout() {
             </div>
 
             {/* Quick Links Column */}
-            <div className="min-w-0 md:col-span-3 space-y-3.5">
+            <div className="min-w-0 md:col-span-2 lg:col-span-3 space-y-3.5">
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-brand-white">
                 {footer.quickLinksHeading}
               </h3>
@@ -289,7 +289,7 @@ export function PublicLayout() {
             </div>
 
             {/* Connect With Us Column */}
-            <div className="min-w-0 md:col-span-4 space-y-3.5">
+            <div className="min-w-0 md:col-span-5 lg:col-span-4 space-y-3.5">
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-brand-white">
                 {footer.connectHeading}
               </h3>
@@ -308,7 +308,7 @@ export function PublicLayout() {
                         <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-white/55">
                           Email
                         </span>
-                        <span className="block break-all font-medium text-brand-white/90 transition-colors group-hover:text-brand-white group-hover:underline underline-offset-4">
+                        <span className="block break-words md:whitespace-nowrap font-medium text-brand-white/90 transition-colors group-hover:text-brand-white group-hover:underline underline-offset-4">
                           {contactInfo.email}
                         </span>
                       </span>

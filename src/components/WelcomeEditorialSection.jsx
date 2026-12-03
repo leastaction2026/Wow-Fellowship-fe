@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import heroWorshipImg from '../assets/hero-worship.jpg';
+import homeWelcomeBibleImg from '../assets/home-welcome-bible.jpg';
 
 function getPrefersReducedMotion() {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -71,8 +71,8 @@ export function WelcomeEditorialSection({ home }) {
       </div>
 
       {/* Main Two-Column Editorial Container */}
-      <div className="relative z-10 w-full px-4 py-12 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16 xl:py-28">
-        <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
+      <div className="relative z-10 w-full px-4 py-9 sm:px-8 sm:py-16 lg:px-12 lg:py-24 xl:px-16 xl:py-28">
+        <div className="grid grid-cols-1 items-center gap-7 sm:gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
           {/* Left Content Area */}
           <div className="min-w-0 lg:col-span-6">
             {/* Editorial Header Block */}
@@ -159,8 +159,8 @@ export function WelcomeEditorialSection({ home }) {
                   to={btn.href}
                   className={
                     index === 0
-                      ? 'inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center border border-brand-black bg-brand-black px-7 py-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-charcoal'
-                      : 'inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center border border-brand-black bg-brand-white px-7 py-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-black hover:text-brand-white'
+                      ? 'inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center border border-brand-black bg-brand-black px-7 py-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-charcoal hover:shadow-[0_10px_24px_rgba(0,0,0,0.16)]'
+                      : 'inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center border border-brand-black bg-brand-white px-7 py-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-black hover:text-brand-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.14)]'
                   }
                 >
                   {btn.label}
@@ -180,7 +180,7 @@ export function WelcomeEditorialSection({ home }) {
                       clipPath: entered ? 'inset(0 0 0 0)' : 'inset(14% 0 0 0)',
                     }
               }
-              className={`relative pb-3.5 pr-3.5 sm:pb-5 sm:pr-5 ${
+              className={`group relative pb-3.5 pr-3.5 sm:pb-5 sm:pr-5 ${
                 reducedMotion
                   ? 'opacity-100 translate-y-0'
                   : `transition-all duration-[850ms] ease-out ${
@@ -191,15 +191,15 @@ export function WelcomeEditorialSection({ home }) {
               {/* Clean Offset Frame Backplate */}
               <div
                 aria-hidden="true"
-                className="absolute bottom-0 right-0 left-4 top-4 border border-brand-black/25 bg-brand-light sm:left-6 sm:top-6"
+                className="absolute bottom-0 right-0 left-4 top-4 border border-brand-black/25 bg-brand-light transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:translate-y-1 sm:left-6 sm:top-6"
               />
 
               {/* Crisp Framed Fellowship Photograph */}
-              <div className="relative overflow-hidden border border-brand-black/80 bg-brand-light">
+              <div className="relative overflow-hidden border border-brand-black/80 bg-brand-light transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:border-brand-black group-hover:shadow-[0_20px_44px_rgba(0,0,0,0.14)]">
                 <img
-                  src={heroWorshipImg}
-                  alt="THE WoW FELLOWSHIP worship and community gathering"
-                  className="aspect-[5/4] sm:aspect-[10/9] w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.02]"
+                  src={homeWelcomeBibleImg}
+                  alt="Open Bible on a wooden table in warm light at The WoW Fellowship"
+                  className="aspect-[16/10] sm:aspect-[10/9] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
             </div>
