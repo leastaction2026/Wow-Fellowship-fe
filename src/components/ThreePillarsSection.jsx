@@ -123,7 +123,7 @@ export function ThreePillarsSection({ threePillars }) {
       className="relative w-full bg-transparent text-brand-white"
     >
       {/* Main Content Container */}
-      <div className="relative z-10 w-full px-4 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-20 lg:px-12 lg:pt-10 lg:pb-24 xl:px-16">
+      <div className="relative z-10 w-full px-4 py-9 sm:px-8 sm:pt-10 sm:pb-16 lg:px-12 lg:pt-10 lg:pb-24 xl:px-16">
         <div className="mx-auto max-w-[1160px]">
           {/* Section Heading: Progressive Word Reveal Preserving Exact Typography */}
           <div className="mx-auto max-w-3xl text-center">
@@ -205,7 +205,7 @@ export function ThreePillarsSection({ threePillars }) {
                 <article
                   key={pillar.title}
                   style={smoothRevealStyle(cardDelay)}
-                  className={`pillar-card group relative flex h-[375px] sm:h-[405px] lg:h-[420px] flex-col justify-end overflow-hidden border border-brand-white/30 bg-brand-black shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] ${
+                  className={`pillar-card group relative flex flex-col justify-end overflow-hidden border border-brand-white/25 bg-[#121212] md:h-[405px] md:border-brand-white/30 md:bg-brand-black lg:h-[420px] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] ${
                     reducedMotion
                       ? 'opacity-100 translate-y-0 scale-100'
                       : entered
@@ -213,8 +213,8 @@ export function ThreePillarsSection({ threePillars }) {
                       : 'opacity-0 translate-y-6 scale-[0.97]'
                   } ${isThirdTablet}`}
                 >
-                  {/* Upper Portion Image Wrapper: Subtle Parallax + Entrance Zoom-Out + Hover Scale */}
-                  <div className="absolute inset-x-0 top-0 h-[76%] overflow-hidden">
+                  {/* Upper Portion Image Wrapper: Clean Full-Width Aspect Ratio on Mobile, Parallax Overlay on Tablet/Desktop */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden md:aspect-auto md:absolute md:inset-x-0 md:top-0 md:h-[76%]">
                     <div
                       ref={(el) => {
                         parallaxRefs.current[index] = el;
@@ -235,34 +235,34 @@ export function ThreePillarsSection({ threePillars }) {
                           src={visual.image}
                           alt={visual.alt}
                           style={{ objectPosition: visual.objectPosition }}
-                          className="pillar-card-img h-full w-full object-cover grayscale contrast-[1.08] brightness-[0.86]"
+                          className="pillar-card-img h-full w-full object-cover grayscale contrast-[1.08] brightness-[0.88]"
                         />
                       </div>
                     </div>
                   </div>
 
-                  {/* Seamless Dark Gradient Scrim Melting Image Into Solid Black Text Area */}
+                  {/* Seamless Dark Gradient Scrim Melting Image Into Solid Black Text Area (md+) */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
+                    className="pointer-events-none hidden md:block md:absolute md:inset-0"
                     style={{
                       background:
                         'linear-gradient(180deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.06) 32%, rgba(0,0,0,0.68) 54%, rgba(0,0,0,0.95) 68%, #000000 76%, rgba(18,18,18,0.98) 100%)',
                     }}
                   />
 
-                  {/* Subtle Soft Bottom Illumination Haze (Monochrome) */}
+                  {/* Subtle Soft Bottom Illumination Haze (Monochrome, md+) */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 transition-opacity duration-500 group-hover:opacity-100 opacity-85"
+                    className="pointer-events-none hidden md:block md:absolute md:inset-x-0 md:bottom-0 md:h-28 transition-opacity duration-500 group-hover:opacity-100 opacity-85"
                     style={{
                       background:
                         'radial-gradient(ellipse 85% 65% at 50% 100%, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 75%)',
                     }}
                   />
 
-                  {/* Uniform Lower Content Block with Timed Staggered Typography Reveals */}
-                  <div className="pillar-card-content relative z-10 flex min-h-[186px] flex-col items-center justify-start px-5 pb-7 pt-2 text-center sm:px-6 lg:px-7">
+                  {/* Uniform Content Block */}
+                  <div className="pillar-card-content relative z-10 flex flex-col items-start justify-start border-t border-brand-white/15 px-5 py-5 text-left md:min-h-[186px] md:items-center md:border-t-0 md:px-6 md:pb-7 md:pt-2 md:text-center lg:px-7">
                     {/* Numbered Label Centrally Below Main Visual Subject */}
                     <span
                       style={smoothRevealStyle(cardDelay + 140)}
@@ -274,9 +274,9 @@ export function ThreePillarsSection({ threePillars }) {
                             }`
                       }`}
                     >
-                      <span className="h-px w-4 bg-brand-white/45" aria-hidden="true" />
+                      <span className="h-px w-4 bg-brand-white/45 transition-all duration-300 group-hover:w-6 group-hover:bg-brand-white/85" aria-hidden="true" />
                       <span>{panelNumber}</span>
-                      <span className="h-px w-4 bg-brand-white/45" aria-hidden="true" />
+                      <span className="h-px w-4 bg-brand-white/45 transition-all duration-300 group-hover:w-6 group-hover:bg-brand-white/85" aria-hidden="true" />
                     </span>
 
                     {/* Pillar Title Directly Below Number */}
@@ -321,7 +321,7 @@ export function ThreePillarsSection({ threePillars }) {
           >
             <Link
               to={threePillars.button.href}
-              className="group/cta inline-flex min-h-[44px] items-center justify-center gap-2.5 border border-brand-white bg-brand-white px-7 py-3 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-brand-black transition-all duration-300 hover:bg-brand-black hover:text-brand-white active:scale-[0.97]"
+              className="group/cta inline-flex min-h-[44px] items-center justify-center gap-2.5 border border-brand-white bg-brand-white px-7 py-3 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-brand-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-black hover:text-brand-white hover:shadow-[0_12px_28px_rgba(255,255,255,0.16)] active:scale-[0.97]"
             >
               <span>{threePillars.button.label}</span>
               <span

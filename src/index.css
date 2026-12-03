@@ -139,10 +139,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .pillar-card:hover {
-    border-color: rgba(255, 255, 255, 0.62);
+    transform: translate3d(0, -5px, 0);
+    border-color: rgba(255, 255, 255, 0.72);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.45),
-      0 18px 40px -18px rgba(255, 255, 255, 0.16);
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 22px 46px -18px rgba(255, 255, 255, 0.22);
   }
 
   .pillar-card:hover .pillar-card-img {
@@ -181,5 +182,66 @@
   .pillar-card:hover .pillar-card-content,
   .pillar-card:active {
     transform: none !important;
+  }
+}
+
+/* What We Do Page — Custom Image Treatments */
+.worship-polygon-clip {
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+}
+
+@media (min-width: 1024px) {
+  .worship-polygon-clip {
+    clip-path: polygon(7.5% 0%, 100% 0%, 92.5% 100%, 0% 100%);
+  }
+}
+
+.word-brush-mask {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 620' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M62,14 L180,8 L220,16 L360,7 L430,15 L590,6 L680,14 L820,8 L935,16 L915,34 L962,48 L924,66 L978,86 L934,108 L988,128 L942,150 L992,174 L938,196 L985,222 L944,246 L994,272 L936,298 L986,324 L946,348 L990,376 L934,402 L982,428 L940,454 L978,480 L928,506 L968,532 L918,558 L946,584 L892,606 L770,598 L650,608 L520,599 L390,609 L260,598 L145,606 L58,592 L84,568 L28,546 L72,520 L16,496 L64,470 L10,442 L58,416 L14,390 L66,364 L12,336 L60,310 L18,284 L68,256 L10,230 L58,204 L16,178 L66,150 L14,124 L62,98 L24,72 L70,48 L36,28 Z'/%3E%3Cpath fill='black' opacity='0.82' d='M86,4 L310,12 L540,4 L760,12 L955,22 L968,56 L996,110 L962,164 L998,218 L964,274 L996,332 L960,388 L992,446 L952,504 L974,560 L920,612 L680,604 L420,614 L180,604 L42,604 L18,540 L48,478 L6,414 L44,352 L4,290 L46,226 L8,162 L50,98 L22,42 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 620' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M62,14 L180,8 L220,16 L360,7 L430,15 L590,6 L680,14 L820,8 L935,16 L915,34 L962,48 L924,66 L978,86 L934,108 L988,128 L942,150 L992,174 L938,196 L985,222 L944,246 L994,272 L936,298 L986,324 L946,348 L990,376 L934,402 L982,428 L940,454 L978,480 L928,506 L968,532 L918,558 L946,584 L892,606 L770,598 L650,608 L520,599 L390,609 L260,598 L145,606 L58,592 L84,568 L28,546 L72,520 L16,496 L64,470 L10,442 L58,416 L14,390 L66,364 L12,336 L60,310 L18,284 L68,256 L10,230 L58,204 L16,178 L66,150 L14,124 L62,98 L24,72 L70,48 L36,28 Z'/%3E%3Cpath fill='black' opacity='0.82' d='M86,4 L310,12 L540,4 L760,12 L955,22 L968,56 L996,110 L962,164 L998,218 L964,274 L996,332 L960,388 L992,446 L952,504 L974,560 L920,612 L680,604 L420,614 L180,604 L42,604 L18,540 L48,478 L6,414 L44,352 L4,290 L46,226 L8,162 L50,98 L22,42 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Our Gatherings Page — Subtly Irregular Torn Paper Edge */
+.gatherings-torn-paper {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,10 L75,6 L140,12 L225,5 L310,11 L395,7 L480,13 L565,6 L655,11 L740,5 L830,12 L915,6 L1005,11 L1095,5 L1185,12 L1275,6 L1360,11 L1440,7 L1440,390 L1370,395 L1285,388 L1195,394 L1105,389 L1015,395 L925,388 L835,394 L745,389 L655,395 L565,388 L475,394 L385,389 L295,395 L205,388 L115,394 L45,389 L0,393 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0,10 L75,6 L140,12 L225,5 L310,11 L395,7 L480,13 L565,6 L655,11 L740,5 L830,12 L915,6 L1005,11 L1095,5 L1185,12 L1275,6 L1360,11 L1440,7 L1440,390 L1370,395 L1285,388 L1195,394 L1105,389 L1015,395 L925,388 L835,394 L745,389 L655,395 L565,388 L475,394 L385,389 L295,395 L205,388 L115,394 L45,389 L0,393 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* What We Do Page — Alternating Scroll-Triggered Animations */
+.wwd-anim {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 820ms cubic-bezier(0.22, 1, 0.36, 1) var(--wwd-delay, 0ms),
+    transform 860ms cubic-bezier(0.22, 1, 0.36, 1) var(--wwd-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+@media (min-width: 768px) {
+  .wwd-anim {
+    transform: translate3d(var(--wwd-x, 0px), var(--wwd-y, 10px), 0);
+  }
+}
+
+.wwd-anim.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wwd-anim {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
   }
 }
