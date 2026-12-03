@@ -304,72 +304,85 @@ export function EnquiriesPage() {
         </div>
       </div>
 
-      {/* Enquiries Table (Desktop/Tablet) & Cards (Mobile) */}
-      <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+      {/* Enquiries Table (Desktop/Tablet) & Individual App Cards (Mobile) */}
+      <div className="md:overflow-hidden md:rounded-xl md:border md:border-brand-border md:bg-brand-white md:shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
         {loading ? (
-          <LoadingState label="Loading enquiries..." />
+          <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:rounded-none md:border-0 md:shadow-none">
+            <LoadingState label="Loading enquiries..." />
+          </div>
         ) : error && enquiries.length === 0 ? (
-          <EmptyState
-            title="Unable to load enquiries"
-            description="Please verify your connection and try again."
-            action={
-              <button
-                type="button"
-                onClick={fetchEnquiries}
-                className="rounded-lg border border-brand-black bg-brand-black px-4 py-2 text-xs font-semibold uppercase tracking-wider text-brand-white hover:bg-brand-charcoal transition-colors"
-              >
-                Retry
-              </button>
-            }
-          />
-        ) : enquiries.length === 0 ? (
-          <EmptyState
-            title={hasActiveFilters ? 'No matching enquiries' : 'No enquiries yet'}
-            description={
-              hasActiveFilters
-                ? 'No enquiries match your current search or filter criteria.'
-                : 'Messages submitted through the public website contact form will appear here.'
-            }
-            action={
-              hasActiveFilters ? (
+          <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:rounded-none md:border-0 md:shadow-none">
+            <EmptyState
+              title="Unable to load enquiries"
+              description="Please verify your connection and try again."
+              action={
                 <button
                   type="button"
-                  onClick={resetFilters}
-                  className="rounded-lg border border-brand-border bg-brand-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-brand-black hover:border-brand-black transition-colors"
+                  onClick={fetchEnquiries}
+                  className="rounded-lg border border-brand-black bg-brand-black px-4 py-2 text-xs font-semibold uppercase tracking-wider text-brand-white hover:bg-brand-charcoal transition-colors"
                 >
-                  Clear Filters
+                  Retry
                 </button>
-              ) : null
-            }
-          />
+              }
+            />
+          </div>
+        ) : enquiries.length === 0 ? (
+          <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:rounded-none md:border-0 md:shadow-none">
+            <EmptyState
+              title={hasActiveFilters ? 'No matching enquiries' : 'No enquiries yet'}
+              description={
+                hasActiveFilters
+                  ? 'No enquiries match your current search or filter criteria.'
+                  : 'Messages submitted through the public website contact form will appear here.'
+              }
+              action={
+                hasActiveFilters ? (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="rounded-lg border border-brand-border bg-brand-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-brand-black hover:border-brand-black transition-colors"
+                  >
+                    Clear Filters
+                  </button>
+                ) : null
+              }
+            />
+          </div>
         ) : (
           <>
-            {/* Mobile Stacked Cards (< md) */}
-            <ul className="divide-y divide-brand-border md:hidden">
+            {/* Mobile Application Cards (< md) */}
+            <ul className="space-y-3 md:hidden">
               {enquiries.map((item) => (
-                <li key={item._id} className="p-4 space-y-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="font-semibold text-sm text-brand-black break-words">
+                <li
+                  key={item._id}
+                  className="rounded-xl border border-brand-border bg-brand-white p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-colors hover:border-brand-charcoal/50"
+                >
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <p className="truncate font-semibold text-sm text-brand-black">
                         {item.fullName}
                       </p>
-                      <p className="text-xs text-brand-charcoal break-all">{item.email}</p>
-                      <p className="text-xs text-brand-charcoal">{item.mobileNumber}</p>
+                      <p className="truncate text-xs text-brand-charcoal">{item.email}</p>
+                      <p className="truncate text-xs text-brand-charcoal">{item.mobileNumber}</p>
                     </div>
-                    <Badge value={item.status} label={formatEnquiryStatus(item.status)} />
+                    <div className="shrink-0">
+                      <Badge value={item.status} label={formatEnquiryStatus(item.status)} />
+                    </div>
                   </div>
 
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-brand-black break-words">
+                  <div className="mt-3 rounded-lg border border-brand-border/60 bg-brand-light/45 px-3 py-2.5 min-w-0">
+                    <p className="text-[13px] font-semibold text-brand-black break-words">
                       {item.subject}
                     </p>
-                    <p className="mt-0.5 line-clamp-2 text-xs text-brand-charcoal">
+                    <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-brand-charcoal">
                       {item.message}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-1 text-xs text-brand-charcoal">
-                    <span>{formatDate(item.createdAt)}</span>
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-brand-border/70 pt-3 text-xs text-brand-charcoal">
+                    <span className="font-medium whitespace-nowrap">
+                      {formatDate(item.createdAt)}
+                    </span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -457,7 +470,11 @@ export function EnquiriesPage() {
             </div>
           </>
         )}
-        <Pagination pagination={pagination} onPageChange={setPage} />
+        {pagination && pagination.total > 0 && (
+          <div className="mt-3 overflow-hidden rounded-xl border border-brand-border shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:mt-0 md:rounded-none md:border-0 md:shadow-none [&>div]:border-t-0 md:[&>div]:border-t">
+            <Pagination pagination={pagination} onPageChange={setPage} />
+          </div>
+        )}
       </div>
 
       {/* Centered Enquiry Details Modal */}
