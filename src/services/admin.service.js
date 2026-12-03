@@ -5,9 +5,4 @@ export const adminService = {
     const res = await apiClient.get('/admin/profile');
     return res.data.data.profile;
   },
-
-  async updateProfile(payload) {
-    const res = await apiClient.patch('/admin/profile', payload);
-    return res.data.data.profile;
-  },
 };

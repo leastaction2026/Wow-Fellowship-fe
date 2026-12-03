@@ -16,6 +16,7 @@ export const enquiryService = {
     return {
       items: res.data.data.enquiries,
       pagination: res.data.meta.pagination,
+      summary: res.data.meta.summary || null,
     };
   },
 

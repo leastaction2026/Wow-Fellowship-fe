@@ -138,7 +138,7 @@ export function ContactInfoPage() {
           type="button"
           onClick={loadContactInfo}
           disabled={loading}
-          className="inline-flex items-center gap-2 self-start border border-brand-border bg-brand-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-brand-black hover:border-brand-black disabled:opacity-50"
+          className="inline-flex items-center gap-2 self-start rounded-lg border border-brand-border bg-brand-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-brand-black shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-brand-black transition-colors disabled:opacity-50"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
           Refresh
@@ -155,7 +155,7 @@ export function ContactInfoPage() {
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left: Current Saved Contact Details */}
-          <section className="lg:col-span-5 border border-brand-black bg-brand-black p-6 text-brand-white space-y-5 self-start">
+          <section className="lg:col-span-5 rounded-xl border border-brand-black bg-brand-black p-6 text-brand-white shadow-[0_6px_18px_-6px_rgba(0,0,0,0.18)] space-y-5 self-start">
             <div className="border-b border-brand-charcoal pb-4">
               <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-brand-white">
                 Current Published Details
@@ -258,7 +258,7 @@ export function ContactInfoPage() {
           </section>
 
           {/* Right: Edit Contact Information Form */}
-          <section className="lg:col-span-7 border border-brand-border bg-brand-white p-5 sm:p-8">
+          <section className="lg:col-span-7 rounded-xl border border-brand-border bg-brand-white p-5 sm:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
             <div className="border-b border-brand-border pb-4">
               <h2 className="text-sm font-bold uppercase tracking-wider text-brand-black">
                 Edit Contact Information
@@ -291,7 +291,7 @@ export function ContactInfoPage() {
                     },
                   })}
                   placeholder="www.wowfellowship.org"
-                  className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none transition-colors"
                 />
                 {errors.website && (
                   <p className="mt-1 text-xs font-medium text-brand-black">
@@ -318,7 +318,7 @@ export function ContactInfoPage() {
                     },
                   })}
                   placeholder="connect@wowfellowship.org"
-                  className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none transition-colors"
                 />
                 {errors.email && (
                   <p className="mt-1 text-xs font-medium text-brand-black">
@@ -349,7 +349,7 @@ export function ContactInfoPage() {
                     },
                   })}
                   placeholder="@wowfellowshiporg"
-                  className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none transition-colors"
                 />
                 {errors.instagram && (
                   <p className="mt-1 text-xs font-medium text-brand-black">
@@ -378,7 +378,7 @@ export function ContactInfoPage() {
                     },
                   })}
                   placeholder="Chennai, Tamil Nadu, India"
-                  className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none transition-colors"
                 />
                 {errors.location && (
                   <p className="mt-1 text-xs font-medium text-brand-black">
@@ -412,7 +412,7 @@ export function ContactInfoPage() {
                     },
                   })}
                   placeholder="Leave empty if not provided"
-                  className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none transition-colors"
                 />
                 {errors.whatsapp && (
                   <p className="mt-1 text-xs font-medium text-brand-black">
@@ -436,14 +436,14 @@ export function ContactInfoPage() {
                     setError('');
                     setFeedback('');
                   }}
-                  className="min-h-[42px] w-full sm:w-auto border border-brand-border bg-brand-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-charcoal hover:border-brand-black hover:text-brand-black transition-colors"
+                  className="min-h-[42px] w-full sm:w-auto rounded-lg border border-brand-border bg-brand-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-charcoal hover:border-brand-black hover:text-brand-black transition-colors"
                 >
                   Reset
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="min-h-[42px] w-full sm:w-auto border border-brand-black bg-brand-black px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-white hover:bg-brand-charcoal transition-colors disabled:opacity-50"
+                  className="min-h-[42px] w-full sm:w-auto rounded-lg border border-brand-black bg-brand-black px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-white hover:bg-brand-charcoal transition-colors disabled:opacity-50"
                 >
                   {saving ? 'Saving...' : 'Save Changes'}
                 </button>
