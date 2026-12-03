@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Instagram, Mail, MapPin, Menu, MessageCircle, X } from 'lucide-react';
 import wordmarkImg from '../assets/wow-wordmark.webp';
+import leastActionLogo from '../assets/least-action-logo.png';
 import { BrandLogo } from '../components/BrandLogo';
 import { useContactInfo } from '../context/ContactInfoContext';
 import { APPROVED_WEBSITE_CONTENT } from '../public/data/approvedContent';
@@ -406,19 +407,40 @@ export function PublicLayout() {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-brand-charcoal pt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between text-xs text-brand-border">
-            <p>{footer.copyright}</p>
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <p className="tracking-widest uppercase">{footer.pillars}</p>
-              <span className="text-brand-charcoal" aria-hidden="true">
+          <div className="mt-8 border-t border-brand-charcoal pt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between text-xs text-brand-border">
+            <p className="min-w-0">{footer.copyright}</p>
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 lg:justify-end">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                <p className="tracking-widest uppercase">{footer.pillars}</p>
+                <span className="text-brand-charcoal" aria-hidden="true">
+                  |
+                </span>
+                <Link
+                  to="/admin/login"
+                  className="text-brand-border/80 hover:text-brand-white transition-colors underline-offset-4 hover:underline"
+                >
+                  Admin Login
+                </Link>
+              </div>
+              <span className="hidden sm:inline text-brand-charcoal" aria-hidden="true">
                 |
               </span>
-              <Link
-                to="/admin/login"
-                className="text-brand-border/80 hover:text-brand-white transition-colors underline-offset-4 hover:underline"
-              >
-                Admin Login
-              </Link>
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="text-brand-border/75 whitespace-nowrap">Powered by</span>
+                <a
+                  href="https://www.leastactioncompany.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Least Action Company"
+                  className="inline-flex items-center rounded-sm transition-opacity hover:opacity-85 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-white"
+                >
+                  <img
+                    src={leastActionLogo}
+                    alt="Least Action Company"
+                    className="h-10 sm:h-12 w-auto object-contain rounded-sm"
+                  />
+                </a>
+              </div>
             </div>
           </div>
         </div>
