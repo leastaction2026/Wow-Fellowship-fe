@@ -44,6 +44,12 @@ export function extractApiError(error, fallback = 'An unexpected error occurred'
   if (data?.message) {
     return data.message;
   }
+  if (error?.response?.status >= 500) {
+    return fallback;
+  }
+  if (error?.code === 'ERR_NETWORK') {
+    return 'Unable to reach the server. Please check your connection and try again.';
+  }
   if (error?.message) {
     return error.message;
   }

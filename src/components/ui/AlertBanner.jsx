@@ -9,10 +9,10 @@ export function AlertBanner({ variant = 'info', message, onDismiss, className = 
   return (
     <div
       role={variant === 'error' ? 'alert' : 'status'}
-      className={`flex items-start justify-between gap-3 border px-4 py-3 text-sm ${
+      className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
         isStrong
           ? 'border-brand-black bg-brand-black text-brand-white'
-          : 'border-brand-border bg-brand-light text-brand-black'
+          : 'border-brand-border bg-brand-white text-brand-black shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
       } ${className}`}
     >
       <div className="flex items-start gap-2.5">

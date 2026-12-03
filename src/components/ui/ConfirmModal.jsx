@@ -18,7 +18,7 @@ export function ConfirmModal({
           type="button"
           onClick={onCancel}
           disabled={isProcessing}
-          className="min-h-[42px] w-full sm:w-auto border border-brand-border bg-brand-white px-4 py-2 text-sm font-medium text-brand-charcoal hover:border-brand-black hover:text-brand-black disabled:opacity-50"
+          className="min-h-[42px] w-full sm:w-auto rounded-lg border border-brand-border bg-brand-white px-4 py-2 text-sm font-medium text-brand-charcoal hover:border-brand-black hover:text-brand-black transition-colors disabled:opacity-50"
         >
           {cancelLabel}
         </button>
@@ -26,7 +26,7 @@ export function ConfirmModal({
           type="button"
           onClick={onConfirm}
           disabled={isProcessing}
-          className="min-h-[42px] w-full sm:w-auto border border-brand-black bg-brand-black px-4 py-2 text-sm font-medium text-brand-white hover:bg-brand-charcoal disabled:opacity-50"
+          className="min-h-[42px] w-full sm:w-auto rounded-lg border border-brand-black bg-brand-black px-4 py-2 text-sm font-medium text-brand-white hover:bg-brand-charcoal transition-colors disabled:opacity-50"
         >
           {isProcessing ? 'Processing...' : confirmLabel}
         </button>

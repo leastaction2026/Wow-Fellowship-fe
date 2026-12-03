@@ -9,5 +9,16 @@ export const ADMIN_ROLES = Object.freeze({
   ADMIN: 'ADMIN',
 });
 
-export const ENQUIRY_STATUSES = ['NEW', 'CONTACTED', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'];
-export const ENQUIRY_PRIORITIES = ['LOW', 'MEDIUM', 'HIGH'];
+export const ENQUIRY_STATUSES = ['NEW', 'IN_PROGRESS', 'RESOLVED'];
+
+export const ENQUIRY_STATUS_LABELS = Object.freeze({
+  NEW: 'New',
+  IN_PROGRESS: 'In Progress',
+  RESOLVED: 'Resolved',
+  CONTACTED: 'Contacted',
+  CLOSED: 'Closed',
+});
+
+export function formatEnquiryStatus(status) {
+  return ENQUIRY_STATUS_LABELS[status] || String(status || '—').replace(/_/g, ' ');
+}

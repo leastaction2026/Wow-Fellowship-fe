@@ -14,6 +14,44 @@ import {
 } from '../../utils/contactHelpers';
 import { extractApiError } from '../../utils/formatters';
 
+const FULL_NAME_REGEX = /^[A-Za-z\u00C0-\u024F]+(?:[ '-][A-Za-z\u00C0-\u024F]+)*$/;
+const STRICT_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+const INDIAN_MOBILE_REGEX = /^(?:\+91)?([6-9]\d{9})$/;
+const INVALID_MOBILE_SEQUENCES = new Set(['1234567890', '0123456789']);
+
+function sanitizeFullNameInput(rawValue) {
+  return String(rawValue || '')
+    .replace(/[^A-Za-z\u00C0-\u024F '-]/g, '')
+    .slice(0, 80);
+}
+
+function sanitizeEmailInput(rawValue) {
+  return String(rawValue || '')
+    .replace(/\s+/g, '')
+    .slice(0, 254);
+}
+
+function sanitizeMobileInput(rawValue) {
+  const str = String(rawValue || '');
+  const hasLeadingPlus = str.trimStart().startsWith('+');
+  const digitsOnly = str.replace(/\D/g, '');
+  if (hasLeadingPlus) {
+    return `+${digitsOnly.slice(0, 12)}`;
+  }
+  return digitsOnly.slice(0, 10);
+}
+
+function normalizeIndianMobile(value) {
+  const compact = String(value || '').trim().replace(/[\s-]+/g, '');
+  const match = compact.match(INDIAN_MOBILE_REGEX);
+  if (!match) return null;
+  const digits10 = match[1];
+  if (/^(\d)\1{9}$/.test(digits10) || INVALID_MOBILE_SEQUENCES.has(digits10)) {
+    return null;
+  }
+  return `+91${digits10}`;
+}
+
 export function ContactPage() {
   const page = APPROVED_WEBSITE_CONTENT.contact;
   const { contactInfo } = useContactInfo();
@@ -25,8 +63,12 @@ export function ContactPage() {
     register,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm({
+    mode: 'onBlur',
+    reValidateMode: 'onChange',
     defaultValues: {
       fullName: '',
       email: '',
@@ -36,18 +78,26 @@ export function ContactPage() {
     },
   });
 
+  const messageValue = watch('message') || '';
+
   async function onSubmit(values) {
+    if (isSubmitting) return;
     setSubmitError('');
     setSubmitSuccess('');
+
+    const normalizedMobile = normalizeIndianMobile(values.mobileNumber);
+
     try {
       await publicService.submitEnquiry({
         fullName: values.fullName.trim(),
-        email: values.email.trim(),
-        mobileNumber: values.mobileNumber.trim(),
+        email: values.email.trim().toLowerCase(),
+        mobileNumber: normalizedMobile || values.mobileNumber.trim(),
         subject: values.subject.trim(),
         message: values.message.trim(),
       });
-      setSubmitSuccess(page.form.confirmationMessage);
+      setSubmitSuccess(
+        'Thank you for contacting us. Your message has been submitted successfully. We will get back to you soon.'
+      );
       reset();
     } catch (error) {
       setSubmitError(
@@ -222,15 +272,43 @@ export function ContactPage() {
                     <input
                       id="contact-fullName"
                       type="text"
+                      maxLength={80}
+                      aria-invalid={Boolean(errors.fullName)}
+                      aria-describedby={errors.fullName ? 'contact-fullName-error' : undefined}
                       {...register('fullName', {
-                        required: 'Full Name is required',
-                        minLength: { value: 2, message: 'Full Name must be at least 2 characters' },
-                        maxLength: { value: 120, message: 'Full Name cannot exceed 120 characters' },
+                        onChange: (e) => {
+                          const sanitized = sanitizeFullNameInput(e.target.value);
+                          if (sanitized !== e.target.value) {
+                            e.target.value = sanitized;
+                            setValue('fullName', sanitized, {
+                              shouldValidate: Boolean(errors.fullName),
+                              shouldDirty: true,
+                            });
+                          }
+                        },
+                        validate: (val) => {
+                          const trimmed = val.trim();
+                          if (!trimmed) return 'Full name is required.';
+                          if (trimmed.length < 2 || trimmed.length > 80) {
+                            return 'Name must be between 2 and 80 characters.';
+                          }
+                          if (!FULL_NAME_REGEX.test(trimmed)) {
+                            return 'Please enter a valid name.';
+                          }
+                          return true;
+                        },
                       })}
-                      className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                      className={`mt-1.5 w-full border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:outline-none ${
+                        errors.fullName
+                          ? 'border-brand-black ring-1 ring-brand-black'
+                          : 'border-brand-border focus:border-brand-black'
+                      }`}
                     />
                     {errors.fullName && (
-                      <p className="mt-1 text-xs font-medium text-brand-black">
+                      <p
+                        id="contact-fullName-error"
+                        className="mt-1 text-xs font-medium text-brand-black"
+                      >
                         {errors.fullName.message}
                       </p>
                     )}
@@ -247,17 +325,44 @@ export function ContactPage() {
                       <input
                         id="contact-email"
                         type="email"
+                        maxLength={254}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'contact-email-error' : undefined}
                         {...register('email', {
-                          required: 'Email Address is required',
-                          pattern: {
-                            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                            message: 'Please enter a valid email address',
+                          onChange: (e) => {
+                            const sanitized = sanitizeEmailInput(e.target.value);
+                            if (sanitized !== e.target.value) {
+                              e.target.value = sanitized;
+                              setValue('email', sanitized, {
+                                shouldValidate: Boolean(errors.email),
+                                shouldDirty: true,
+                              });
+                            }
+                          },
+                          validate: (val) => {
+                            const trimmed = val.trim();
+                            if (!trimmed) return 'Email address is required.';
+                            if (
+                              trimmed.length > 254 ||
+                              /\s/.test(trimmed) ||
+                              !STRICT_EMAIL_REGEX.test(trimmed)
+                            ) {
+                              return 'Please enter a valid email address.';
+                            }
+                            return true;
                           },
                         })}
-                        className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                        className={`mt-1.5 w-full border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:outline-none ${
+                          errors.email
+                            ? 'border-brand-black ring-1 ring-brand-black'
+                            : 'border-brand-border focus:border-brand-black'
+                        }`}
                       />
                       {errors.email && (
-                        <p className="mt-1 text-xs font-medium text-brand-black">
+                        <p
+                          id="contact-email-error"
+                          className="mt-1 text-xs font-medium text-brand-black"
+                        >
                           {errors.email.message}
                         </p>
                       )}
@@ -273,25 +378,45 @@ export function ContactPage() {
                       <input
                         id="contact-mobile"
                         type="tel"
+                        inputMode="tel"
+                        aria-invalid={Boolean(errors.mobileNumber)}
+                        aria-describedby={
+                          errors.mobileNumber ? 'contact-mobile-error' : 'contact-mobile-hint'
+                        }
                         {...register('mobileNumber', {
-                          required: 'Mobile Number is required',
-                          minLength: {
-                            value: 7,
-                            message: 'Mobile Number must be at least 7 characters',
+                          onChange: (e) => {
+                            const sanitized = sanitizeMobileInput(e.target.value);
+                            if (sanitized !== e.target.value) {
+                              e.target.value = sanitized;
+                              setValue('mobileNumber', sanitized, {
+                                shouldValidate: Boolean(errors.mobileNumber),
+                                shouldDirty: true,
+                              });
+                            }
                           },
-                          maxLength: {
-                            value: 20,
-                            message: 'Mobile Number cannot exceed 20 characters',
-                          },
-                          pattern: {
-                            value: /^[+\d\s()-]+$/,
-                            message: 'Please enter a valid mobile number',
+                          validate: (val) => {
+                            const trimmed = val.trim();
+                            if (!trimmed) return 'Mobile number is required.';
+                            if (!/^[+\d]+$/.test(trimmed) || !normalizeIndianMobile(trimmed)) {
+                              return 'Please enter a valid 10-digit Indian mobile number.';
+                            }
+                            return true;
                           },
                         })}
-                        className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                        className={`mt-1.5 w-full border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:outline-none ${
+                          errors.mobileNumber
+                            ? 'border-brand-black ring-1 ring-brand-black'
+                            : 'border-brand-border focus:border-brand-black'
+                        }`}
                       />
+                      <p id="contact-mobile-hint" className="mt-1 text-[11px] text-brand-charcoal">
+                        Enter your 10-digit mobile number.
+                      </p>
                       {errors.mobileNumber && (
-                        <p className="mt-1 text-xs font-medium text-brand-black">
+                        <p
+                          id="contact-mobile-error"
+                          className="mt-1 text-xs font-medium text-brand-black"
+                        >
                           {errors.mobileNumber.message}
                         </p>
                       )}
@@ -308,39 +433,77 @@ export function ContactPage() {
                     <input
                       id="contact-subject"
                       type="text"
+                      maxLength={120}
+                      aria-invalid={Boolean(errors.subject)}
+                      aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                       {...register('subject', {
-                        required: 'Subject is required',
-                        minLength: { value: 2, message: 'Subject must be at least 2 characters' },
-                        maxLength: { value: 200, message: 'Subject cannot exceed 200 characters' },
+                        validate: (val) => {
+                          const trimmed = val.trim();
+                          if (!trimmed) return 'Subject is required.';
+                          if (trimmed.length < 3 || trimmed.length > 120) {
+                            return 'Subject must be between 3 and 120 characters.';
+                          }
+                          return true;
+                        },
                       })}
-                      className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                      className={`mt-1.5 w-full border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:outline-none ${
+                        errors.subject
+                          ? 'border-brand-black ring-1 ring-brand-black'
+                          : 'border-brand-border focus:border-brand-black'
+                      }`}
                     />
                     {errors.subject && (
-                      <p className="mt-1 text-xs font-medium text-brand-black">
+                      <p
+                        id="contact-subject-error"
+                        className="mt-1 text-xs font-medium text-brand-black"
+                      >
                         {errors.subject.message}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="contact-message"
-                      className="block text-xs font-semibold uppercase tracking-wider text-brand-black"
-                    >
-                      Message *
-                    </label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="contact-message"
+                        className="block text-xs font-semibold uppercase tracking-wider text-brand-black"
+                      >
+                        Message *
+                      </label>
+                      <span className="text-[11px] text-brand-charcoal">
+                        {messageValue.length}/2000
+                      </span>
+                    </div>
                     <textarea
                       id="contact-message"
                       rows={5}
+                      maxLength={2000}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'contact-message-error' : undefined}
                       {...register('message', {
-                        required: 'Message is required',
-                        minLength: { value: 5, message: 'Message must be at least 5 characters' },
-                        maxLength: { value: 5000, message: 'Message cannot exceed 5000 characters' },
+                        validate: (val) => {
+                          const trimmed = val.trim();
+                          if (!trimmed) return 'Message is required.';
+                          if (trimmed.length < 10) {
+                            return 'Please enter at least 10 characters.';
+                          }
+                          if (trimmed.length > 2000) {
+                            return 'Message cannot exceed 2000 characters.';
+                          }
+                          return true;
+                        },
                       })}
-                      className="mt-1.5 w-full border border-brand-border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:border-brand-black focus:outline-none"
+                      className={`mt-1.5 w-full border bg-brand-white px-3.5 py-2.5 text-sm text-brand-black focus:outline-none ${
+                        errors.message
+                          ? 'border-brand-black ring-1 ring-brand-black'
+                          : 'border-brand-border focus:border-brand-black'
+                      }`}
                     />
                     {errors.message && (
-                      <p className="mt-1 text-xs font-medium text-brand-black">
+                      <p
+                        id="contact-message-error"
+                        className="mt-1 text-xs font-medium text-brand-black"
+                      >
                         {errors.message.message}
                       </p>
                     )}

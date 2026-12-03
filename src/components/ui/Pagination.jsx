@@ -19,7 +19,7 @@ export function Pagination({ pagination, onPageChange }) {
           type="button"
           onClick={() => onPageChange(page - 1)}
           disabled={!hasPrevPage}
-          className="inline-flex items-center gap-1 border border-brand-border bg-brand-white px-3 py-1.5 text-xs font-medium text-brand-black hover:border-brand-black disabled:opacity-40 disabled:hover:border-brand-border"
+          className="inline-flex items-center gap-1 rounded-lg border border-brand-border bg-brand-white px-3 py-1.5 text-xs font-medium text-brand-black hover:border-brand-black transition-colors disabled:opacity-40 disabled:hover:border-brand-border"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
           Prev
@@ -31,7 +31,7 @@ export function Pagination({ pagination, onPageChange }) {
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={!hasNextPage}
-          className="inline-flex items-center gap-1 border border-brand-border bg-brand-white px-3 py-1.5 text-xs font-medium text-brand-black hover:border-brand-black disabled:opacity-40 disabled:hover:border-brand-border"
+          className="inline-flex items-center gap-1 rounded-lg border border-brand-border bg-brand-white px-3 py-1.5 text-xs font-medium text-brand-black hover:border-brand-black transition-colors disabled:opacity-40 disabled:hover:border-brand-border"
         >
           Next
           <ChevronRight className="h-3.5 w-3.5" />
