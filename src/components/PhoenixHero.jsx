@@ -211,14 +211,22 @@ export function PhoenixHero({ navbarPhoenixRef, onPhaseChange }) {
     <section
       aria-label="The Phoenix Takes Flight Hero"
       style={{
-        backgroundColor: '#000000',
-        backgroundImage: `url(${heroStageBgImg})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#FFFFFF',
       }}
-      className="relative flex min-h-[calc(100svh-64px)] sm:min-h-[calc(100svh-72px)] lg:min-h-[calc(100svh-74px)] w-full flex-col items-center justify-between overflow-hidden border-b border-brand-charcoal px-4 text-brand-white sm:px-8 lg:px-12"
+      className="relative flex min-h-[calc(100svh-64px)] sm:min-h-[calc(100svh-72px)] lg:min-h-[calc(100svh-74px)] w-full flex-col items-center justify-between overflow-hidden border-b border-brand-border bg-brand-white px-4 text-brand-black sm:px-8 lg:px-12"
     >
+      {/* Subtle light-gray decorative wave and radial glow layer adapted for pure white hero */}
+      <div
+        aria-hidden="true"
+        style={{
+          backgroundImage: `url(${heroStageBgImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+        className="pointer-events-none absolute inset-0 invert opacity-[0.18] mix-blend-multiply"
+      />
+
       {/* Flying Phoenix + Motion Trail Overlay (GPU-composited, clipped to viewport) */}
       {phase === 'flying' && (
         <div
@@ -233,7 +241,7 @@ export function PhoenixHero({ navbarPhoenixRef, onPhaseChange }) {
               }}
               src={phoenixMarkImg}
               alt=""
-              className="absolute left-0 top-0 object-contain invert will-change-transform"
+              className="absolute left-0 top-0 object-contain will-change-transform"
               style={{ opacity: 0 }}
             />
           ))}
@@ -241,7 +249,7 @@ export function PhoenixHero({ navbarPhoenixRef, onPhaseChange }) {
             ref={flyerRef}
             src={phoenixMarkImg}
             alt=""
-            className="absolute left-0 top-0 object-contain invert will-change-transform"
+            className="absolute left-0 top-0 object-contain will-change-transform"
             style={{ opacity: 0 }}
           />
         </div>
@@ -260,7 +268,7 @@ export function PhoenixHero({ navbarPhoenixRef, onPhaseChange }) {
           <img
             src={phoenixMarkImg}
             alt="THE WoW FELLOWSHIP Phoenix Emblem"
-            className={`h-full w-full object-contain invert ${
+            className={`h-full w-full object-contain ${
               isSettled
                 ? `opacity-100 ${reducedMotion ? '' : 'animate-phoenix-float'}`
                 : 'opacity-0'
@@ -273,17 +281,17 @@ export function PhoenixHero({ navbarPhoenixRef, onPhaseChange }) {
           style={reducedMotion ? undefined : { transitionDelay: isSettled ? '0ms' : '0ms' }}
           className={`mt-4 sm:mt-5 flex items-center justify-center gap-3 sm:gap-5 ${revealBase}`}
         >
-          <span className="h-px w-8 sm:w-16 lg:w-20 bg-brand-white/40" aria-hidden="true" />
-          <span className="text-[10.5px] sm:text-xs lg:text-sm font-medium uppercase tracking-[0.3em] sm:tracking-[0.34em] text-brand-white/90">
+          <span className="h-px w-8 sm:w-16 lg:w-20 bg-brand-black/35" aria-hidden="true" />
+          <span className="text-[10.5px] sm:text-xs lg:text-sm font-medium uppercase tracking-[0.3em] sm:tracking-[0.34em] text-brand-black">
             WELCOME TO
           </span>
-          <span className="h-px w-8 sm:w-16 lg:w-20 bg-brand-white/40" aria-hidden="true" />
+          <span className="h-px w-8 sm:w-16 lg:w-20 bg-brand-black/35" aria-hidden="true" />
         </div>
 
         {/* Sequential Reveal: 2. Main Heading */}
         <h1
           style={reducedMotion ? undefined : { transitionDelay: isSettled ? '110ms' : '0ms' }}
-          className={`mt-2.5 sm:mt-3 font-serif text-[clamp(1.85rem,5.2vw,4.75rem)] font-medium tracking-[-0.015em] text-brand-white leading-[1.06] sm:whitespace-nowrap ${revealBase}`}
+          className={`mt-2.5 sm:mt-3 font-serif text-[clamp(1.85rem,5.2vw,4.75rem)] font-medium tracking-[-0.015em] text-brand-black leading-[1.06] sm:whitespace-nowrap ${revealBase}`}
         >
           The WoW Fellowship.
         </h1>
@@ -291,7 +299,7 @@ export function PhoenixHero({ navbarPhoenixRef, onPhaseChange }) {
         {/* Sequential Reveal: 3. Tagline */}
         <p
           style={reducedMotion ? undefined : { transitionDelay: isSettled ? '220ms' : '0ms' }}
-          className={`mt-2.5 sm:mt-3 max-w-[34ch] sm:max-w-none font-serif italic text-[clamp(0.98rem,1.65vw,1.5rem)] tracking-[0.01em] text-brand-border/90 leading-snug ${revealBase}`}
+          className={`mt-2.5 sm:mt-3 max-w-[34ch] sm:max-w-none font-serif italic text-[clamp(0.98rem,1.65vw,1.5rem)] tracking-[0.01em] text-[#333333] leading-snug ${revealBase}`}
         >
           Rooted in the Word. United in Worship. Driven by Outreach.
         </p>
@@ -299,7 +307,7 @@ export function PhoenixHero({ navbarPhoenixRef, onPhaseChange }) {
         {/* Sequential Reveal: 4. Pillar Identity */}
         <p
           style={reducedMotion ? undefined : { transitionDelay: isSettled ? '330ms' : '0ms' }}
-          className={`mt-2.5 sm:mt-3 text-[10px] sm:text-xs lg:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-brand-white/85 ${revealBase}`}
+          className={`mt-2.5 sm:mt-3 text-[10px] sm:text-xs lg:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-brand-black ${revealBase}`}
         >
           WORSHIP • OUTREACH • WORD
         </p>
@@ -311,13 +319,13 @@ export function PhoenixHero({ navbarPhoenixRef, onPhaseChange }) {
         >
           <a
             href="#be-part-of-the-journey"
-            className="inline-flex h-11 sm:h-12 w-full max-w-[260px] items-center justify-center whitespace-nowrap border border-brand-white bg-brand-white px-6 sm:px-7 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-black hover:text-brand-white active:scale-[0.99] sm:w-[250px] sm:max-w-none"
+            className="inline-flex h-11 sm:h-12 w-full max-w-[260px] items-center justify-center whitespace-nowrap border border-brand-black bg-brand-black px-6 sm:px-7 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-white hover:text-brand-black active:scale-[0.99] sm:w-[250px] sm:max-w-none"
           >
             BE PART OF THE JOURNEY
           </a>
           <a
             href="#our-gatherings"
-            className="inline-flex h-11 sm:h-12 w-full max-w-[260px] items-center justify-center whitespace-nowrap border border-brand-white/75 bg-transparent px-6 sm:px-7 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-white transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-white hover:bg-brand-white hover:text-brand-black active:scale-[0.99] sm:w-[250px] sm:max-w-none"
+            className="inline-flex h-11 sm:h-12 w-full max-w-[260px] items-center justify-center whitespace-nowrap border border-brand-black/80 bg-transparent px-6 sm:px-7 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-black transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-black hover:bg-brand-black hover:text-brand-white active:scale-[0.99] sm:w-[250px] sm:max-w-none"
           >
             OUR GATHERINGS
           </a>
@@ -331,14 +339,14 @@ export function PhoenixHero({ navbarPhoenixRef, onPhaseChange }) {
       >
         <a
           href="#intro-section"
-          className="group inline-flex flex-col items-center gap-1.5 text-brand-white/80 transition-colors hover:text-brand-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-white"
+          className="group inline-flex flex-col items-center gap-1.5 text-[#333333] transition-colors hover:text-brand-black focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-black"
         >
           <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.28em]">
             SCROLL TO DISCOVER
           </span>
           <ChevronsDown
             aria-hidden="true"
-            className={`h-4 w-4 sm:h-5 sm:w-5 text-brand-white ${
+            className={`h-4 w-4 sm:h-5 sm:w-5 text-brand-black ${
               reducedMotion ? '' : 'animate-scroll-chevron'
             }`}
           />

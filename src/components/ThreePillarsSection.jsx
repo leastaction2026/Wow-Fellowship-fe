@@ -120,7 +120,7 @@ export function ThreePillarsSection({ threePillars }) {
     <section
       id="introducing-three-pillars"
       ref={sectionRef}
-      className="relative w-full bg-transparent text-brand-white"
+      className="relative w-full bg-transparent text-brand-black"
     >
       {/* Main Content Container */}
       <div className="relative z-10 w-full px-4 py-9 sm:px-8 sm:pt-10 sm:pb-16 lg:px-12 lg:pt-10 lg:pb-24 xl:px-16">
@@ -130,7 +130,7 @@ export function ThreePillarsSection({ threePillars }) {
             <h2 className="text-center">
               <span
                 style={smoothRevealStyle(0)}
-                className={`inline-flex items-center justify-center gap-3 sm:gap-3.5 text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.26em] sm:tracking-[0.32em] text-brand-white/80 ${
+                className={`inline-flex items-center justify-center gap-3 sm:gap-3.5 text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.26em] sm:tracking-[0.32em] text-[#333333] ${
                   reducedMotion
                     ? ''
                     : `transition-all duration-700 ${
@@ -139,7 +139,7 @@ export function ThreePillarsSection({ threePillars }) {
                 }`}
               >
                 <span
-                  className={`h-px w-6 sm:w-12 bg-brand-white/35 ${
+                  className={`h-px w-6 sm:w-12 bg-brand-black/35 ${
                     reducedMotion
                       ? ''
                       : `origin-right transition-transform duration-700 ${
@@ -150,7 +150,7 @@ export function ThreePillarsSection({ threePillars }) {
                 />
                 <span>INTRODUCING OUR</span>
                 <span
-                  className={`h-px w-6 sm:w-12 bg-brand-white/35 ${
+                  className={`h-px w-6 sm:w-12 bg-brand-black/35 ${
                     reducedMotion
                       ? ''
                       : `origin-left transition-transform duration-700 ${
@@ -161,7 +161,7 @@ export function ThreePillarsSection({ threePillars }) {
                 />
               </span>
               <span className="sr-only"> </span>
-              <span className="mt-2.5 block font-serif text-[clamp(1.85rem,4.5vw,3.1rem)] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-brand-white leading-none">
+              <span className="mt-2.5 block font-serif text-[clamp(1.85rem,4.5vw,3.1rem)] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-brand-black leading-none">
                 <span
                   style={smoothRevealStyle(90)}
                   className={`inline-block ${
@@ -205,7 +205,7 @@ export function ThreePillarsSection({ threePillars }) {
                 <article
                   key={pillar.title}
                   style={smoothRevealStyle(cardDelay)}
-                  className={`pillar-card group relative flex flex-col justify-end overflow-hidden border border-brand-white/25 bg-[#121212] md:h-[405px] md:border-brand-white/30 md:bg-brand-black lg:h-[420px] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] ${
+                  className={`pillar-card group relative flex flex-col justify-end overflow-hidden border border-brand-black/15 bg-[#121212] md:h-[405px] md:border-brand-black/20 md:bg-brand-black lg:h-[420px] shadow-[0_12px_30px_rgba(0,0,0,0.08)] ${
                     reducedMotion
                       ? 'opacity-100 translate-y-0 scale-100'
                       : entered
@@ -321,7 +321,7 @@ export function ThreePillarsSection({ threePillars }) {
           >
             <Link
               to={threePillars.button.href}
-              className="group/cta inline-flex min-h-[44px] items-center justify-center gap-2.5 border border-brand-white bg-brand-white px-7 py-3 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-brand-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-black hover:text-brand-white hover:shadow-[0_12px_28px_rgba(255,255,255,0.16)] active:scale-[0.97]"
+              className="group/cta inline-flex min-h-[44px] items-center justify-center gap-2.5 border border-brand-black bg-brand-black px-7 py-3 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-brand-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-white hover:text-brand-black hover:shadow-[0_12px_28px_rgba(0,0,0,0.14)] active:scale-[0.97]"
             >
               <span>{threePillars.button.label}</span>
               <span

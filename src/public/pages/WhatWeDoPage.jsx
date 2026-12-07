@@ -301,7 +301,7 @@ export function WhatWeDoPage() {
   return (
     <div className="w-full overflow-x-hidden bg-brand-white text-brand-black">
       {/* 1. Hero Section */}
-      <section className="relative w-full overflow-hidden bg-[#0B0B0B] text-brand-white">
+      <section className="relative w-full overflow-hidden border-b border-brand-border bg-brand-white text-brand-black">
         <img
           src={whatwedoHeroBibleImg}
           alt="Open Bible in monochrome lighting"
@@ -312,23 +312,23 @@ export function WhatWeDoPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.84) 48%, rgba(10,10,10,0.36) 78%, rgba(10,10,10,0.5) 100%)',
+              'linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,0.52) 78%, rgba(255,255,255,0.35) 100%)',
           }}
         />
         <div className="relative z-10 mx-auto max-w-[1260px] px-4 py-11 sm:px-8 sm:py-16 lg:px-12 lg:py-22">
           <div className="max-w-xl min-w-0">
             <div className="flex items-center gap-3">
-              <span className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-brand-white/80">
+              <span className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#555555]">
                 WHAT WE DO
               </span>
-              <span className="h-px w-10 sm:w-12 bg-brand-white/40" aria-hidden="true" />
+              <span className="h-px w-10 sm:w-12 bg-brand-black/35" aria-hidden="true" />
             </div>
 
-            <h1 className="mt-3.5 font-serif text-[clamp(1.75rem,4.5vw,3.65rem)] font-semibold uppercase tracking-[0.02em] leading-[1.08] text-brand-white max-w-[13ch] break-words">
+            <h1 className="mt-3.5 font-serif text-[clamp(1.75rem,4.5vw,3.65rem)] font-semibold uppercase tracking-[0.02em] leading-[1.08] text-brand-black max-w-[13ch] break-words">
               {page.intro.heading}
             </h1>
 
-            <p className="mt-3.5 font-serif text-[16px] sm:text-[20px] lg:text-[21px] italic text-brand-white/85 leading-snug">
+            <p className="mt-3.5 font-serif text-[16px] sm:text-[20px] lg:text-[21px] italic text-[#333333] leading-snug">
               {page.intro.subheading}
             </p>
           </div>
