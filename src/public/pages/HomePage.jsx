@@ -129,27 +129,27 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Be Part of the Journey (Black Closing Section) */}
+      {/* Be Part of the Journey (White Closing Section) */}
       <section
         id="be-part-of-the-journey"
         ref={journeyRef}
-        className="w-full overflow-hidden bg-brand-black text-brand-white"
+        className="w-full overflow-hidden bg-brand-white text-brand-black"
       >
         <div className="mx-auto w-full max-w-[1380px] px-4 py-10 sm:px-8 sm:py-16 lg:px-12 lg:py-20 xl:px-16">
           <div className="mx-auto max-w-4xl text-center">
             <p
-              className={`text-xs font-semibold uppercase tracking-[0.18em] text-brand-border ${journeyEyebrowAnim.className}`}
+              className={`text-xs font-semibold uppercase tracking-[0.18em] text-[#555555] ${journeyEyebrowAnim.className}`}
               style={journeyEyebrowAnim.style}
             >
               {home.bePartOfJourney.eyebrow}
             </p>
             <h2
-              className={`mt-3.5 font-serif text-[clamp(1.8rem,4.2vw,3rem)] font-semibold tracking-tight text-brand-white leading-[1.12] ${journeyHeadingAnim.className}`}
+              className={`mt-3.5 font-serif text-[clamp(1.8rem,4.2vw,3rem)] font-semibold tracking-tight text-brand-black leading-[1.12] ${journeyHeadingAnim.className}`}
               style={journeyHeadingAnim.style}
             >
               {home.bePartOfJourney.heading}
             </h2>
-            <div className="mt-5 mx-auto max-w-2xl space-y-3.5 text-[15px] sm:text-base leading-[1.7] text-brand-border">
+            <div className="mt-5 mx-auto max-w-2xl space-y-3.5 text-[15px] sm:text-base leading-[1.7] text-[#333333]">
               {home.bePartOfJourney.paragraphs.map((paragraph, index) => {
                 const pAnim = getScrollAnimProps(journeyVisible, {
                   direction: 'up',
@@ -166,7 +166,7 @@ export function HomePage() {
             <div className={`mt-8 ${journeyButtonAnim.className}`} style={journeyButtonAnim.style}>
               <Link
                 to={home.bePartOfJourney.button.href}
-                className="group/btn inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2.5 border border-brand-white bg-brand-white px-8 py-3.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EAEAEA] hover:shadow-[0_12px_28px_rgba(255,255,255,0.16)]"
+                className="group/btn inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2.5 border border-brand-black bg-brand-black px-8 py-3.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-charcoal hover:shadow-[0_12px_28px_rgba(0,0,0,0.14)]"
               >
                 <span>{home.bePartOfJourney.button.label}</span>
                 <ArrowRight

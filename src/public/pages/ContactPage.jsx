@@ -258,7 +258,7 @@ export function ContactPage() {
   return (
     <div className="w-full overflow-x-hidden bg-brand-white text-brand-black">
       {/* 1. Monochrome Hero Section */}
-      <section className="relative flex w-full min-h-[400px] sm:min-h-[460px] lg:min-h-[520px] items-center overflow-hidden bg-[#121212] text-brand-white">
+      <section className="relative flex w-full min-h-[400px] sm:min-h-[460px] lg:min-h-[520px] items-center overflow-hidden border-b border-brand-border bg-brand-white text-brand-black">
         <img
           src={contactHeroBibleImg}
           alt="Monochrome desk with a Holy Bible, pen, mug, and flowers in natural window light"
@@ -269,31 +269,31 @@ export function ContactPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(16,16,16,0.92) 0%, rgba(16,16,16,0.82) 44%, rgba(16,16,16,0.34) 74%, rgba(16,16,16,0.22) 100%)',
+              'linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.90) 46%, rgba(255,255,255,0.44) 76%, rgba(255,255,255,0.28) 100%)',
           }}
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 pt-12 pb-20 sm:px-8 sm:pt-14 sm:pb-24 lg:px-12 lg:pt-16 lg:pb-28 xl:px-16">
           <div className="max-w-2xl min-w-0">
             <div className="flex items-center gap-3.5">
-              <span className="text-[13px] sm:text-sm font-semibold uppercase tracking-[0.24em] text-brand-white/85">
+              <span className="text-[13px] sm:text-sm font-semibold uppercase tracking-[0.24em] text-[#555555]">
                 CONTACT US
               </span>
-              <span className="h-px w-12 sm:w-14 bg-brand-white/45" aria-hidden="true" />
+              <span className="h-px w-12 sm:w-14 bg-brand-black/35" aria-hidden="true" />
             </div>
 
-            <h1 className="mt-4 font-serif text-[clamp(2.65rem,5.4vw,4.45rem)] font-medium tracking-[-0.015em] leading-[1.04] text-brand-white">
+            <h1 className="mt-4 font-serif text-[clamp(2.65rem,5.4vw,4.45rem)] font-medium tracking-[-0.015em] leading-[1.04] text-brand-black">
               Let’s Connect.
             </h1>
 
             {heroSubheading && (
-              <p className="mt-3 font-serif text-[20px] sm:text-[24px] lg:text-[26px] italic text-brand-white/95 leading-snug">
+              <p className="mt-3 font-serif text-[20px] sm:text-[24px] lg:text-[26px] italic text-[#222222] leading-snug">
                 {heroSubheading}
               </p>
             )}
 
             {heroParagraph && (
-              <p className="mt-4 max-w-[46ch] text-[16px] sm:text-[17.5px] lg:text-[18.5px] leading-[1.7] text-brand-white/85">
+              <p className="mt-4 max-w-[46ch] text-[16px] sm:text-[17.5px] lg:text-[18.5px] leading-[1.7] text-[#333333]">
                 {heroParagraph}
               </p>
             )}

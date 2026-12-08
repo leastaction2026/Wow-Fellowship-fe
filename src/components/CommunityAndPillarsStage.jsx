@@ -16,20 +16,20 @@ export function CommunityAndPillarsStage({ welcome, threePillars }) {
   const [reducedMotion] = useState(getPrefersReducedMotion);
 
   return (
-    <div className="relative w-full overflow-hidden bg-brand-black text-brand-white">
+    <div className="relative w-full overflow-hidden border-b border-brand-border bg-brand-white text-brand-black">
       {/* Shared Continuous Ambient Lighting Behind Both Sections */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background: [
-            'radial-gradient(ellipse 64% 38% at 54% 25%, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.022) 44%, rgba(0,0,0,0) 76%)',
-            'radial-gradient(ellipse 68% 40% at 50% 76%, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 48%, rgba(0,0,0,0) 78%)',
+            'radial-gradient(ellipse 64% 38% at 54% 25%, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.01) 44%, rgba(0,0,0,0) 76%)',
+            'radial-gradient(ellipse 68% 40% at 50% 76%, rgba(0,0,0,0.025) 0%, rgba(0,0,0,0.008) 48%, rgba(0,0,0,0) 78%)',
           ].join(', '),
         }}
       />
 
-      {/* Shared Top-Left Curved Silver-White Light Wave */}
+      {/* Shared Top-Left Curved Light-Gray Wave */}
       <svg
         aria-hidden="true"
         viewBox="0 0 600 320"
@@ -41,25 +41,25 @@ export function CommunityAndPillarsStage({ welcome, threePillars }) {
       >
         <defs>
           <linearGradient id="stage-wave-tl-stroke-1" x1="0%" y1="68%" x2="88%" y2="0%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
-            <stop offset="30%" stopColor="#ffffff" stopOpacity="0.9" />
-            <stop offset="72%" stopColor="#d4d4d4" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.06" />
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.06" />
+            <stop offset="30%" stopColor="#000000" stopOpacity="0.16" />
+            <stop offset="72%" stopColor="#555555" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.02" />
           </linearGradient>
           <linearGradient id="stage-wave-tl-stroke-2" x1="0%" y1="38%" x2="82%" y2="5%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.32" />
-            <stop offset="40%" stopColor="#ffffff" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.08" />
+            <stop offset="40%" stopColor="#000000" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="stage-wave-tl-ribbon" x1="10%" y1="70%" x2="80%" y2="0%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.02" />
-            <stop offset="40%" stopColor="#ffffff" stopOpacity="0.17" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.01" />
+            <stop offset="40%" stopColor="#000000" stopOpacity="0.045" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
           </linearGradient>
           <radialGradient id="stage-wave-tl-glint" cx="22%" cy="32%" r="22%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.72" />
-            <stop offset="45%" stopColor="#ffffff" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.08" />
+            <stop offset="45%" stopColor="#000000" stopOpacity="0.02" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
           </radialGradient>
         </defs>
         <path
@@ -84,12 +84,12 @@ export function CommunityAndPillarsStage({ welcome, threePillars }) {
         aria-hidden="true"
         className="pointer-events-none select-none absolute top-2 right-4 z-0 sm:top-4 sm:right-8 lg:top-6 lg:right-12"
       >
-        <span className="block font-serif text-[7.5rem] font-bold leading-none tracking-tight text-brand-white/[0.055] sm:text-[10.5rem] lg:text-[13.5rem] xl:text-[15.5rem]">
+        <span className="block font-serif text-[7.5rem] font-bold leading-none tracking-tight text-brand-black/[0.045] sm:text-[10.5rem] lg:text-[13.5rem] xl:text-[15.5rem]">
           W
         </span>
       </div>
 
-      {/* Shared Bottom-Right Curved Silver-White Light Wave */}
+      {/* Shared Bottom-Right Curved Light-Gray Wave */}
       <svg
         aria-hidden="true"
         viewBox="0 0 680 340"
@@ -101,25 +101,25 @@ export function CommunityAndPillarsStage({ welcome, threePillars }) {
       >
         <defs>
           <linearGradient id="stage-wave-br-stroke-1" x1="15%" y1="95%" x2="96%" y2="25%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.08" />
-            <stop offset="48%" stopColor="#e5e5e5" stopOpacity="0.68" />
-            <stop offset="70%" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.24" />
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.02" />
+            <stop offset="48%" stopColor="#555555" stopOpacity="0.12" />
+            <stop offset="70%" stopColor="#000000" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.05" />
           </linearGradient>
           <linearGradient id="stage-wave-br-stroke-2" x1="5%" y1="100%" x2="98%" y2="62%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.12" />
-            <stop offset="52%" stopColor="#ffffff" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.22" />
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.03" />
+            <stop offset="52%" stopColor="#000000" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.04" />
           </linearGradient>
           <linearGradient id="stage-wave-br-ribbon" x1="18%" y1="100%" x2="96%" y2="42%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="48%" stopColor="#ffffff" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="48%" stopColor="#000000" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.01" />
           </linearGradient>
           <radialGradient id="stage-wave-br-glint" cx="68%" cy="68%" r="24%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.78" />
-            <stop offset="45%" stopColor="#ffffff" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.08" />
+            <stop offset="45%" stopColor="#000000" stopOpacity="0.02" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
           </radialGradient>
         </defs>
         <path

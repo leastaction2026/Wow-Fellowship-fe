@@ -170,35 +170,35 @@ export function GatheringsPage() {
   return (
     <div className="w-full overflow-x-hidden bg-brand-white text-brand-black">
       {/* 1. Hero Section */}
-      <section className="relative w-full overflow-hidden bg-[#0B0B0B] text-brand-white">
+      <section className="relative w-full overflow-hidden border-b border-brand-border bg-brand-white text-brand-black">
         <img
           src={gatheringsHeroWorshipImg}
-          alt="Worship gathering with raised hands in monochrome lighting"
-          className="absolute inset-0 h-full w-full object-cover object-[74%_50%] sm:object-[78%_48%]"
+          alt="Monochrome meadow landscape in natural light"
+          className="absolute inset-0 h-full w-full object-cover object-center grayscale"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.78) 46%, rgba(10,10,10,0.28) 78%, rgba(10,10,10,0.42) 100%)',
+              'linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.90) 48%, rgba(255,255,255,0.48) 78%, rgba(255,255,255,0.32) 100%)',
           }}
         />
         <div className="relative z-10 mx-auto max-w-[1260px] px-4 py-12 sm:px-8 sm:py-18 lg:px-12 lg:py-22">
           <div className="max-w-2xl min-w-0">
             <div className="flex items-center gap-3">
-              <span className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-brand-white/80">
+              <span className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#555555]">
                 OUR GATHERINGS
               </span>
-              <span className="h-px w-10 sm:w-12 bg-brand-white/40" aria-hidden="true" />
+              <span className="h-px w-10 sm:w-12 bg-brand-black/35" aria-hidden="true" />
             </div>
 
-            <h1 className="mt-3.5 font-serif text-[clamp(1.85rem,4.5vw,3.55rem)] font-semibold uppercase tracking-[0.02em] leading-[1.08] text-brand-white max-w-[16ch] break-words">
+            <h1 className="mt-3.5 font-serif text-[clamp(1.85rem,4.5vw,3.55rem)] font-semibold uppercase tracking-[0.02em] leading-[1.08] text-brand-black max-w-[16ch] break-words">
               {page.intro.heading}
             </h1>
 
             {heroSubtitle && (
-              <p className="mt-3.5 font-serif text-[17px] sm:text-[20px] lg:text-[21px] italic text-brand-white/90 leading-snug">
+              <p className="mt-3.5 font-serif text-[17px] sm:text-[20px] lg:text-[21px] italic text-[#333333] leading-snug">
                 {heroSubtitle}
               </p>
             )}
@@ -342,7 +342,7 @@ export function GatheringsPage() {
                   <img
                     src={gatheringsApproachFellowshipImg}
                     alt="Fellowship friends growing together in conversation and Scripture"
-                    className="aspect-[16/10] w-full object-cover object-[50%_28%] grayscale contrast-[1.06] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="aspect-[16/10] w-full object-cover object-[50%_28%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
               </div>
@@ -574,28 +574,28 @@ export function GatheringsPage() {
       </section>
 
       {/* 6. Stay Connected Section */}
-      <section ref={connectedRef} className="relative w-full overflow-hidden bg-brand-black text-brand-white">
+      <section ref={connectedRef} className="relative w-full overflow-hidden border-t border-brand-border bg-brand-white text-brand-black">
         {/* Subtle flowing curved line patterns near bottom */}
         <svg
           viewBox="0 0 1440 160"
           fill="none"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full opacity-25 sm:h-32"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full opacity-15 sm:h-32"
         >
           <path
             d="M-40 110 C 260 40, 560 155, 860 95 C 1120 42, 1300 120, 1480 75"
-            stroke="#ffffff"
+            stroke="#000000"
             strokeWidth="1.2"
           />
           <path
             d="M-40 135 C 240 70, 540 170, 880 118 C 1140 78, 1320 145, 1480 105"
-            stroke="#d4d4d4"
+            stroke="#555555"
             strokeWidth="0.9"
           />
           <path
             d="M-40 155 C 300 95, 620 165, 940 132 C 1180 108, 1340 152, 1480 130"
-            stroke="#a3a3a3"
+            stroke="#888888"
             strokeWidth="0.7"
           />
         </svg>
@@ -605,15 +605,15 @@ export function GatheringsPage() {
             className={`inline-flex items-center justify-center gap-3 ${connectedEyebrowAnim.className}`}
             style={connectedEyebrowAnim.style}
           >
-            <span className="h-px w-8 sm:w-10 bg-brand-white/35" aria-hidden="true" />
-            <h2 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em] text-brand-white/85">
+            <span className="h-px w-8 sm:w-10 bg-brand-black/30" aria-hidden="true" />
+            <h2 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em] text-[#555555]">
               {page.stayConnected.heading}
             </h2>
-            <span className="h-px w-8 sm:w-10 bg-brand-white/35" aria-hidden="true" />
+            <span className="h-px w-8 sm:w-10 bg-brand-black/30" aria-hidden="true" />
           </div>
 
           <p
-            className={`mx-auto mt-4 max-w-2xl font-serif text-[clamp(1.55rem,3.3vw,2.35rem)] font-normal leading-snug text-brand-white ${connectedHeadingAnim.className}`}
+            className={`mx-auto mt-4 max-w-2xl font-serif text-[clamp(1.55rem,3.3vw,2.35rem)] font-normal leading-snug text-brand-black ${connectedHeadingAnim.className}`}
             style={connectedHeadingAnim.style}
           >
             {page.stayConnected.paragraph}
@@ -622,7 +622,7 @@ export function GatheringsPage() {
           <div className={`mt-7 ${connectedActionAnim.className}`} style={connectedActionAnim.style}>
             <Link
               to={page.stayConnected.button.href}
-              className="group/btn inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand-white px-8 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EAEAEA] hover:shadow-[0_12px_28px_rgba(255,255,255,0.16)]"
+              className="group/btn inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand-black px-8 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-charcoal hover:shadow-[0_12px_28px_rgba(0,0,0,0.16)]"
             >
               <span>{page.stayConnected.button.label}</span>
               <ArrowRight
