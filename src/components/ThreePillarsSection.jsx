@@ -205,7 +205,7 @@ export function ThreePillarsSection({ threePillars }) {
                 <article
                   key={pillar.title}
                   style={smoothRevealStyle(cardDelay)}
-                  className={`pillar-card group relative flex flex-col overflow-hidden border border-brand-black bg-brand-black shadow-[0_12px_30px_rgba(0,0,0,0.08)] ${
+                  className={`pillar-card group relative flex flex-col overflow-hidden border border-brand-border bg-brand-white shadow-[0_12px_30px_rgba(0,0,0,0.06)] ${
                     reducedMotion
                       ? 'opacity-100 translate-y-0 scale-100'
                       : entered
@@ -214,7 +214,7 @@ export function ThreePillarsSection({ threePillars }) {
                   } ${isThirdTablet}`}
                 >
                   {/* Upper Portion Image Wrapper: Clean Full-Color Image Above Content */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-black">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-light">
                     <div
                       ref={(el) => {
                         parallaxRefs.current[index] = el;
@@ -241,12 +241,12 @@ export function ThreePillarsSection({ threePillars }) {
                     </div>
                   </div>
 
-                  {/* Content Block Below Image: Solid Black Box with White Typography */}
-                  <div className="pillar-card-content relative z-10 flex flex-1 flex-col items-center justify-center bg-brand-black px-5 py-6 text-center text-brand-white md:px-6 md:py-7 lg:px-7">
+                  {/* Content Block Below Image: White Box with Contrasting Black Typography */}
+                  <div className="pillar-card-content relative z-10 flex flex-1 flex-col items-center justify-center border-t border-brand-border bg-brand-white px-5 py-6 text-center text-brand-black md:px-6 md:py-7 lg:px-7">
                     {/* Numbered Label */}
                     <span
                       style={smoothRevealStyle(cardDelay + 140)}
-                      className={`inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.26em] text-brand-white/85 ${
+                      className={`inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.26em] text-brand-charcoal ${
                         reducedMotion
                           ? ''
                           : `transition-all duration-600 ${
@@ -254,15 +254,15 @@ export function ThreePillarsSection({ threePillars }) {
                             }`
                       }`}
                     >
-                      <span className="h-px w-4 bg-brand-white/45 transition-all duration-300 group-hover:w-6 group-hover:bg-brand-white/85" aria-hidden="true" />
+                      <span className="h-px w-4 bg-brand-black/35 transition-all duration-300 group-hover:w-6 group-hover:bg-brand-black" aria-hidden="true" />
                       <span>{panelNumber}</span>
-                      <span className="h-px w-4 bg-brand-white/45 transition-all duration-300 group-hover:w-6 group-hover:bg-brand-white/85" aria-hidden="true" />
+                      <span className="h-px w-4 bg-brand-black/35 transition-all duration-300 group-hover:w-6 group-hover:bg-brand-black" aria-hidden="true" />
                     </span>
 
                     {/* Pillar Title Directly Below Number */}
                     <h3
                       style={smoothRevealStyle(cardDelay + 220)}
-                      className={`pillar-card-title mt-2 font-serif text-[1.85rem] font-semibold uppercase tracking-[0.08em] leading-[1.08] text-brand-white sm:text-[1.95rem] lg:text-[2.05rem] ${
+                      className={`pillar-card-title mt-2 font-serif text-[1.85rem] font-semibold uppercase tracking-[0.08em] leading-[1.08] text-brand-black sm:text-[1.95rem] lg:text-[2.05rem] ${
                         reducedMotion
                           ? ''
                           : `${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`
@@ -274,7 +274,7 @@ export function ThreePillarsSection({ threePillars }) {
                     {/* Description Below Title */}
                     <p
                       style={smoothRevealStyle(cardDelay + 310)}
-                      className={`pillar-card-desc mt-2.5 max-w-[29ch] text-[13px] sm:text-[13.5px] leading-[1.58] text-brand-white/85 ${
+                      className={`pillar-card-desc mt-2.5 max-w-[29ch] text-[13px] sm:text-[13.5px] leading-[1.58] text-brand-charcoal ${
                         reducedMotion
                           ? ''
                           : `${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2.5'}`
