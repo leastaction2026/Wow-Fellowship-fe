@@ -6,6 +6,7 @@ import { AdminLayout } from '../layouts/AdminLayout';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { AboutPage } from '../public/pages/AboutPage';
 import { ContactPage } from '../public/pages/ContactPage';
+import { GalleryPage } from '../public/pages/GalleryPage';
 import { GatheringsPage } from '../public/pages/GatheringsPage';
 import { HomePage } from '../public/pages/HomePage';
 import { WhatWeDoPage } from '../public/pages/WhatWeDoPage';
@@ -14,6 +15,7 @@ import { AdminSettingsPage } from '../admin/pages/AdminSettingsPage';
 import { ContactInfoPage } from '../admin/pages/ContactInfoPage';
 import { DashboardOverviewPage } from '../admin/pages/DashboardOverviewPage';
 import { EnquiriesPage } from '../admin/pages/EnquiriesPage';
+import { GalleryManagementPage } from '../admin/pages/GalleryManagementPage';
 import { ADMIN_ROLES } from '../utils/constants';
 import { GuestAdminRoute } from './GuestAdminRoute';
 import { ProtectedRoute } from './ProtectedRoute';
@@ -25,12 +27,13 @@ export function AppRoutes() {
         <BrowserRouter>
           <ScrollToTop />
           <Routes>
-            {/* Public Website Routes (5 Approved Pages) */}
+            {/* Public Website Routes */}
             <Route element={<PublicLayout />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/what-we-do" element={<WhatWeDoPage />} />
               <Route path="/gatherings" element={<GatheringsPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
             </Route>
 
@@ -48,6 +51,7 @@ export function AppRoutes() {
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<DashboardOverviewPage />} />
                 <Route path="enquiries" element={<EnquiriesPage />} />
+                <Route path="gallery" element={<GalleryManagementPage />} />
                 <Route path="settings" element={<AdminSettingsPage />} />
 
                 {/* SUPER_ADMIN Only Contact Information Management */}

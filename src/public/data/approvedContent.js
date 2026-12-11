@@ -252,6 +252,7 @@ export const APPROVED_WEBSITE_CONTENT = {
       { label: 'About Us', href: '/about' },
       { label: 'What We Do', href: '/what-we-do' },
       { label: 'Our Gatherings', href: '/gatherings' },
+      { label: 'Gallery', href: '/gallery' },
       { label: 'Contact Us', href: '/contact' },
     ],
     connectHeading: 'CONNECT WITH US',
