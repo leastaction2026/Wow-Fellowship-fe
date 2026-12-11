@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link, useOutletContext } from 'react-router-dom';
 import wordScriptureImg from '../../assets/word-scripture.jpg';
 import { CommunityAndPillarsStage } from '../../components/CommunityAndPillarsStage';
+import { HomeGallerySection } from '../../components/HomeGallerySection';
 import { PhoenixHero } from '../../components/PhoenixHero';
 import { WelcomeEditorialSection } from '../../components/WelcomeEditorialSection';
 import { getScrollAnimProps, useSectionInView } from '../../hooks/useSectionInView';
@@ -128,6 +129,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Moments of Fellowship (Dynamic Gallery Preview - max 3 latest images) */}
+      <HomeGallerySection />
 
       {/* Be Part of the Journey (White Closing Section) */}
       <section

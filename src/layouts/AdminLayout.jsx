@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Globe,
+  Image,
   LayoutDashboard,
   LogOut,
   Mail,
@@ -37,6 +38,7 @@ export function AdminLayout() {
   const navItems = [
     { label: 'Overview', to: '/admin', icon: LayoutDashboard, exact: true },
     { label: 'Enquiries', to: '/admin/enquiries', icon: Mail, primary: true },
+    { label: 'Gallery', to: '/admin/gallery', icon: Image },
     ...(isSuperAdmin
       ? [{ label: 'Contact Information', to: '/admin/contact-info', icon: Globe }]
       : []),
