@@ -148,7 +148,6 @@
 
   .pillar-card:hover .pillar-card-img {
     transform: scale(1.06);
-    filter: grayscale(1) contrast(1.14) brightness(0.96);
   }
 
   .pillar-card:hover .pillar-card-content {

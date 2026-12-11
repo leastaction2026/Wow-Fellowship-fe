@@ -205,7 +205,7 @@ export function ThreePillarsSection({ threePillars }) {
                 <article
                   key={pillar.title}
                   style={smoothRevealStyle(cardDelay)}
-                  className={`pillar-card group relative flex flex-col justify-end overflow-hidden border border-brand-black/15 bg-[#121212] md:h-[405px] md:border-brand-black/20 md:bg-brand-black lg:h-[420px] shadow-[0_12px_30px_rgba(0,0,0,0.08)] ${
+                  className={`pillar-card group relative flex flex-col overflow-hidden border border-brand-black bg-brand-black shadow-[0_12px_30px_rgba(0,0,0,0.08)] ${
                     reducedMotion
                       ? 'opacity-100 translate-y-0 scale-100'
                       : entered
@@ -213,8 +213,8 @@ export function ThreePillarsSection({ threePillars }) {
                       : 'opacity-0 translate-y-6 scale-[0.97]'
                   } ${isThirdTablet}`}
                 >
-                  {/* Upper Portion Image Wrapper: Clean Full-Width Aspect Ratio on Mobile, Parallax Overlay on Tablet/Desktop */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden md:aspect-auto md:absolute md:inset-x-0 md:top-0 md:h-[76%]">
+                  {/* Upper Portion Image Wrapper: Clean Full-Color Image Above Content */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-black">
                     <div
                       ref={(el) => {
                         parallaxRefs.current[index] = el;
@@ -235,38 +235,18 @@ export function ThreePillarsSection({ threePillars }) {
                           src={visual.image}
                           alt={visual.alt}
                           style={{ objectPosition: visual.objectPosition }}
-                          className="pillar-card-img h-full w-full object-cover grayscale contrast-[1.08] brightness-[0.88]"
+                          className="pillar-card-img h-full w-full object-cover"
                         />
                       </div>
                     </div>
                   </div>
 
-                  {/* Seamless Dark Gradient Scrim Melting Image Into Solid Black Text Area (md+) */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none hidden md:block md:absolute md:inset-0"
-                    style={{
-                      background:
-                        'linear-gradient(180deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.06) 32%, rgba(0,0,0,0.68) 54%, rgba(0,0,0,0.95) 68%, #000000 76%, rgba(18,18,18,0.98) 100%)',
-                    }}
-                  />
-
-                  {/* Subtle Soft Bottom Illumination Haze (Monochrome, md+) */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none hidden md:block md:absolute md:inset-x-0 md:bottom-0 md:h-28 transition-opacity duration-500 group-hover:opacity-100 opacity-85"
-                    style={{
-                      background:
-                        'radial-gradient(ellipse 85% 65% at 50% 100%, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 75%)',
-                    }}
-                  />
-
-                  {/* Uniform Content Block */}
-                  <div className="pillar-card-content relative z-10 flex flex-col items-start justify-start border-t border-brand-white/15 px-5 py-5 text-left md:min-h-[186px] md:items-center md:border-t-0 md:px-6 md:pb-7 md:pt-2 md:text-center lg:px-7">
-                    {/* Numbered Label Centrally Below Main Visual Subject */}
+                  {/* Content Block Below Image: Solid Black Box with White Typography */}
+                  <div className="pillar-card-content relative z-10 flex flex-1 flex-col items-center justify-center bg-brand-black px-5 py-6 text-center text-brand-white md:px-6 md:py-7 lg:px-7">
+                    {/* Numbered Label */}
                     <span
                       style={smoothRevealStyle(cardDelay + 140)}
-                      className={`inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.26em] text-brand-white/80 ${
+                      className={`inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.26em] text-brand-white/85 ${
                         reducedMotion
                           ? ''
                           : `transition-all duration-600 ${
@@ -282,7 +262,7 @@ export function ThreePillarsSection({ threePillars }) {
                     {/* Pillar Title Directly Below Number */}
                     <h3
                       style={smoothRevealStyle(cardDelay + 220)}
-                      className={`pillar-card-title mt-2 font-serif text-[1.85rem] font-semibold uppercase tracking-[0.08em] leading-[1.08] text-brand-white/95 sm:text-[1.95rem] lg:text-[2.05rem] ${
+                      className={`pillar-card-title mt-2 font-serif text-[1.85rem] font-semibold uppercase tracking-[0.08em] leading-[1.08] text-brand-white sm:text-[1.95rem] lg:text-[2.05rem] ${
                         reducedMotion
                           ? ''
                           : `${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`
@@ -294,7 +274,7 @@ export function ThreePillarsSection({ threePillars }) {
                     {/* Description Below Title */}
                     <p
                       style={smoothRevealStyle(cardDelay + 310)}
-                      className={`pillar-card-desc mt-2.5 max-w-[29ch] text-[13px] sm:text-[13.5px] leading-[1.58] text-brand-white/75 ${
+                      className={`pillar-card-desc mt-2.5 max-w-[29ch] text-[13px] sm:text-[13.5px] leading-[1.58] text-brand-white/85 ${
                         reducedMotion
                           ? ''
                           : `${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2.5'}`
